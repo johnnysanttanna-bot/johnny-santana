@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Johnny Santana</title>
+<meta name="description" content="Johnny Santana: ideias, projetos e descobertas para quem busca evoluir.">
+<meta name="theme-color" content="#080808">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--or:#FF6A00;--gr:#39FF14;--wh:#FFFFFF;--mut:#a8a8a8;--ln:#262626;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--wh);font:400 17px/1.6 'Inter',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gr);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.mono{font:700 12px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.disp{font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;margin:0}
+/* header */
+.hd{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo i{font:400 20px 'Anton',sans-serif;font-style:normal;background:var(--or);color:var(--bg);padding:3px 9px}
+.hd nav{display:flex;gap:28px;font-weight:600;font-size:14px;color:#d8d8d8}
+.hd nav a:hover{color:var(--or)}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:center;overflow:hidden;padding:72px 0}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 30% 50%,#000,transparent);mask-image:radial-gradient(ellipse 70% 70% at 30% 50%,#000,transparent);opacity:.7}
+.hero .wrap{position:relative;width:100%}
+.js{position:absolute;right:40px;bottom:-30px;font:400 clamp(180px,26vw,380px)/.8 'Anton',sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(255,106,0,.45);user-select:none;pointer-events:none}
+.hero h1{font-size:clamp(64px,14.5vw,208px);line-height:.88;letter-spacing:-.005em}
+.rule{display:flex;gap:8px;margin:36px 0 28px}
+.rule b{display:block;height:4px;width:72px;background:var(--or)}.rule b+b{width:24px;background:var(--gr)}
+.hero p.fr{font:400 clamp(24px,3.4vw,40px)/1.1 'Anton',sans-serif;text-transform:uppercase;max-width:20ch;margin:0 0 20px}
+.hero p.tx{color:var(--mut);font-size:18px;max-width:46ch;margin:0 0 36px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 28px;font:700 13px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--or);background:var(--or);color:var(--bg);transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);background:#ff8533;border-color:#ff8533}
+.btn.o{background:transparent;color:var(--wh);border-color:var(--wh)}
+.btn.o:hover{background:var(--wh);color:var(--bg)}
+.in>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.in>*:nth-child(2){animation-delay:.08s}.in>*:nth-child(3){animation-delay:.16s}.in>*:nth-child(4){animation-delay:.24s}.in>*:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+/* sections */
+.sec{padding:112px 0;border-top:1px solid var(--ln);scroll-margin-top:68px}
+.sec h2{font-size:clamp(44px,7vw,92px);line-height:.95}
+.sobre .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.sobre p{font-size:20px;line-height:1.55;margin:0 0 32px;max-width:46ch}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ln);padding:10px 16px;font-weight:600;font-size:14px}
+.tags span::before{content:"";width:7px;height:7px;background:var(--gr)}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.ph p{margin:0;color:var(--mut);max-width:34ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{--ac:var(--or);position:relative;display:flex;flex-direction:column;gap:20px;min-height:500px;padding:36px;background:#0d0d0d;border:1px solid var(--ln);border-top:4px solid var(--ac);transition:transform .25s,border-color .25s,background .25s}
+.card:nth-child(2){--ac:var(--wh)}.card:nth-child(3){--ac:var(--gr)}
+.card:hover{transform:translateY(-6px);border-color:var(--ac);background:#121212}
+.ic{width:64px;height:64px;border:1.5px solid var(--ac);display:flex;align-items:center;justify-content:center;color:var(--ac)}
+.ic svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:clamp(32px,3.2vw,44px);line-height:1}
+.card p{margin:0;color:var(--mut)}
+.go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:1.5px solid var(--ac);color:var(--ac);font:700 13px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s}
+.go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+.card:hover .go{background:var(--ac);color:var(--bg)}.card:hover .go svg{transform:translateX(4px)}
+/* final */
+.fim{text-align:center}
+.fim h2{font-size:clamp(48px,10vw,150px);line-height:.92}
+.fim h2 span{display:block;color:var(--or)}
+.mini{display:flex;justify-content:center;gap:12px 32px;flex-wrap:wrap;margin-top:48px}
+.mini a{color:var(--mut);font-weight:600;border-bottom:1px solid var(--ln);padding-bottom:4px;transition:color .2s,border-color .2s}
+.mini a:hover{color:var(--gr);border-color:var(--gr)}
+/* footer */
+footer{border-top:1px solid var(--ln);padding:48px 0 56px}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+footer .disp{font-size:32px}footer p{margin:6px 0 0;color:var(--mut)}
+footer nav{display:flex;gap:24px;font-weight:600}
+footer nav a:hover{color:var(--or)}
+@media(max-width:900px){
+.wrap{padding:0 22px}.sec{padding:80px 0}.hd nav{gap:18px}
+.sobre .wrap{grid-template-columns:1fr;gap:32px}
+.cards{grid-template-columns:1fr}.card{min-height:0}
+.js{display:none}.hero{padding:56px 0}.btn{width:100%;justify-content:space-between}
+.hero p.tx{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="topo">
+
+<header class="hd"><div class="wrap">
+<a class="logo mono" href="#topo"><i>JS</i>Johnny Santana</a>
+<nav aria-label="Principal"><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="js" aria-hidden="true">JS</div>
+<div class="wrap in">
+<h1 class="disp">Johnny<br>Santana</h1>
+<div class="rule" aria-hidden="true"><b></b><b></b></div>
+<p class="fr">Ideias, projetos e descobertas para quem busca evoluir.</p>
+<p class="tx">Um espaço onde compartilho projetos, ferramentas, conteúdos e recomendações.</p>
+<div class="btns">
+<a class="btn" href="#projetos">Conheça meus projetos<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+<a class="btn o" href="https://youtube.com/@johnny_oss?si=scMuvXZjAZZfe4H6" target="_blank" rel="noopener">Acesse meus conteúdos<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</div>
+</div></section>
+
+<section class="sec sobre" id="sobre"><div class="wrap">
+<h2 class="disp">Um pouco<br>sobre mim</h2>
+<div>
+<p>Gosto de entender como as pessoas pensam, se comunicam e evoluem. Falo sobre desenvolvimento pessoal, comportamento humano, comunicação, finanças, tecnologia e empreendedorismo, e compartilho aqui o que aprendo pelo caminho.</p>
+<div class="tags"><span>Desenvolvimento pessoal</span><span>Comportamento humano</span><span>Comunicação</span><span>Finanças</span><span>Tecnologia</span><span>Empreendedorismo</span></div>
+</div>
+</div></section>
+
+<section class="sec" id="projetos"><div class="wrap">
+<div class="ph"><h2 class="disp">Meus projetos<br>e indicações</h2><p>Três caminhos para começar.</p></div>
+<div class="cards">
+
+<a class="card" href="https://pay.kiwify.com.br/M0etPAK" target="_blank" rel="noopener">
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M9 4v16M13 17v-3M16 17v-5M19 17v-2" /></svg></div>
+<h3 class="disp">Planilha financeira inteligente</h3>
+<p>Uma ferramenta prática para organizar suas finanças e acompanhar seu dinheiro.</p>
+<span class="go">Acessar planilha<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+
+<a class="card" href="https://collshp.com/johnnyoss/category/4520043?view=storefront" target="_blank" rel="noopener">
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 9.5V12l2 1.5M9 7l.8-4h4.4L15 7M9 17l.8 4h4.4l.8-4"/></svg></div>
+<h3 class="disp">Relógios indicados</h3>
+<p>Uma seleção de relógios e acessórios que recomendo.</p>
+<span class="go">Ver indicações<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+
+<a class="card" href="https://youtube.com/@johnny_oss?si=scMuvXZjAZZfe4H6" target="_blank" rel="noopener">
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
+<h3 class="disp">Meu canal no YouTube</h3>
+<p>Vídeos, ideias, experiências e conteúdos sobre diferentes assuntos.</p>
+<span class="go">Assistir no YouTube<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+
+</div>
+</div></section>
+
+<section class="sec fim"><div class="wrap">
+<h2 class="disp">Continue explorando.<span>Continue evoluindo.</span></h2>
+<div class="mini">
+<a href="https://pay.kiwify.com.br/M0etPAK" target="_blank" rel="noopener">Planilha financeira</a>
+<a href="https://collshp.com/johnnyoss/category/4520043?view=storefront" target="_blank" rel="noopener">Relógios indicados</a>
+<a href="https://youtube.com/@johnny_oss?si=scMuvXZjAZZfe4H6" target="_blank" rel="noopener">Canal no YouTube</a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><div class="disp">Johnny Santana</div><p>Construindo, aprendendo e compartilhando.</p></div>
+<nav aria-label="Links"><a href="https://pay.kiwify.com.br/M0etPAK" target="_blank" rel="noopener">Kiwify</a><a href="https://collshp.com/johnnyoss/category/4520043?view=storefront" target="_blank" rel="noopener">Shopee</a><a href="https://youtube.com/@johnny_oss?si=scMuvXZjAZZfe4H6" target="_blank" rel="noopener">YouTube</a></nav>
+</div></footer>
+</body>
+</html>
